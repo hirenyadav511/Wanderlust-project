@@ -7,10 +7,7 @@ const { isLoggedIn, isOwner, validateListing } = require("../middleware");
 const listingsController = require("../controller/listings.js");
 
 //Index route   -------     all listing are views
-router.get("/", wrapAsync, async (req, res) => {
-  let allListing = await Listing.find({});
-  res.render("listings/index.ejs", { allListing });
-});
+router.get("/", wrapAsync(listingsController.index));
 
 //New route   ------     create a new listing
 router.get("/new", isLoggedIn, listingsController.renderNewForm);
